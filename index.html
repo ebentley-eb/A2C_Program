@@ -789,7 +789,7 @@
     };
 
     const hrdcBoard = [
-      ["[HRDC Board Members]", "Add HRDC Board names here"]
+      ["Thank you to the HRDC Board", ""]
     ];
 
     const ofaStaff = [
@@ -830,7 +830,7 @@
         card.className = 'staff-card';
         card.innerHTML = `
           <span class="staff-name">${name}</span>
-          <span class="staff-title">${title}</span>
+          ${title ? `<span class="staff-title">${title}</span>` : ''}
         `;
         target.appendChild(card);
       });
