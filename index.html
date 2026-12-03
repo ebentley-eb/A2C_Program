@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>According to Chance — Digital Program</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-burgundy: #4A1520;
+      --bg-deep: #340D15;
+      --surface: #5C1B29;
+      --surface-alt: #3D101A;
+      --sand-text: #EFE6D2;
+      --sand-muted: #CBBFA9;
+      --slate-accent: #477896;
+      --slate-bright: #6499B8;
+      --line: #21070D;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-burgundy);
+      color: var(--sand-text);
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+    }
+
+    .wrap {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--surface);
+      border: 2.5px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 5px 5px 0 var(--slate-accent);
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .poster-box {
+      border: 2px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      background: var(--bg-deep);
+    }
+
+    .poster-box img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: var(--slate-accent);
+      color: var(--sand-text);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1.5px solid var(--line);
+      margin-bottom: 8px;
+    }
+
+    .presenting-line {
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--sand-muted);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.75rem, 7.5vw, 2.15rem);
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      color: var(--sand-text);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .chip {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1.5px solid var(--line);
+      background: var(--surface-alt);
+      color: var(--sand-text);
+    }
+
+    .chip.accent {
+      background: var(--slate-accent);
+      color: var(--sand-text);
+    }
+
+    /* Sticky Tabs */
+    .tabs {
+      position: sticky;
+      top: calc(10px + env(safe-area-inset-top));
+      z-index: 40;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--bg-deep);
+      border: 2px solid var(--line);
+      padding: 6px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(15, 3, 6, 0.45);
+      margin-bottom: 16px;
+    }
+
+    .tab {
+      min-height: 44px;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 6px;
+      background: transparent;
+      color: var(--sand-muted);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .tab.active {
+      background: var(--slate-accent);
+      color: var(--sand-text);
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      padding: 18px 16px;
+      box-shadow: 4px 4px 0 var(--line);
+      margin-bottom: 14px;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--line);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.18rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      color: var(--sand-text);
+    }
+
+    .badge-suit {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--slate-bright);
+    }
+
+    p {
+      color: var(--sand-text);
+    }
+
+    p + p {
+      margin-top: 10px;
+    }
+
+    .details-strip {
+      margin-top: 14px;
+      padding: 12px;
+      background: var(--surface-alt);
+      border: 1.5px solid var(--line);
+      border-left: 5px solid var(--slate-accent);
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+
+    .details-strip p + p {
+      margin-top: 4px;
+    }
+
+    /* Chance Roller */
+    .roller {
+      margin-top: 14px;
+      padding: 14px;
+      background: var(--surface-alt);
+      border: 2px solid var(--line);
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .roll-btn {
+      min-height: 44px;
+      margin-top: 10px;
+      background: var(--slate-accent);
+      color: var(--sand-text);
+      border: 2px solid var(--line);
+      box-shadow: 3px 3px 0 var(--line);
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .roll-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--line);
+    }
+
+    .roll-out {
+      margin-top: 10px;
+      min-height: 1.4em;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--sand-text);
+    }
+
+    /* Lists inside Show Tab */
+    .program-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .program-list li {
+      background: var(--surface-alt);
+      border: 1.5px solid var(--line);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+      color: var(--sand-text);
+      font-weight: 500;
+    }
+
+    .inspiration-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .inspiration-item {
+      background: var(--surface-alt);
+      border: 1.5px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--sand-text);
+    }
+
+    /* Exhibit */
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 4px;
+      border: 1.5px solid var(--line);
+      background: var(--bg-deep);
+      color: var(--sand-text);
+      margin-bottom: 8px;
+    }
+
+    .tag.accent {
+      background: var(--slate-accent);
+      color: var(--sand-text);
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--sand-text);
+      margin-bottom: 8px;
+    }
+
+    /* Credits & Governance */
+    .group-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--slate-bright);
+      margin: 14px 0 6px;
+    }
+
+    .person {
+      border: 1.5px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface-alt);
+      margin-bottom: 7px;
+      overflow: hidden;
+    }
+
+    .person-btn {
+      min-height: 48px;
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+      cursor: pointer;
+      touch-action: manipulation;
+      font-family: inherit;
+    }
+
+    .person-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--sand-text);
+      display: block;
+    }
+
+    .person-role {
+      font-size: 0.8rem;
+      color: var(--sand-muted);
+      font-weight: 600;
+    }
+
+    .plus {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--slate-bright);
+      margin-left: 10px;
+      flex-shrink: 0;
+    }
+
+    .person.open .plus {
+      color: var(--sand-text);
+    }
+
+    .bio {
+      display: none;
+      padding: 9px 12px 11px;
+      font-size: 0.86rem;
+      color: var(--sand-muted);
+      border-top: 1.5px solid var(--line);
+      background: var(--bg-deep);
+      overflow-wrap: anywhere;
+    }
+
+    .person.open .bio {
+      display: block;
+    }
+
+    .staff-card {
+      background: var(--surface-alt);
+      border: 1.5px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 7px;
+    }
+
+    .staff-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--sand-text);
+      display: block;
+    }
+
+    .staff-title {
+      font-size: 0.8rem;
+      color: var(--sand-muted);
+      font-weight: 500;
+    }
+
+    .governance-divider {
+      border: none;
+      border-top: 2px solid var(--line);
+      margin: 18px 0 12px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--sand-muted);
+      margin-top: 22px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="poster-box">
+        <img src="poster.jpg" alt="According to Chance poster" />
+      </div>
+      <span class="eyebrow">Circus • Dance • Exhibit</span>
+      <div class="presenting-line">The OFA and HRDC present</div>
+      <h1>According to Chance</h1>
+      <div class="chips">
+        <span class="chip accent">Dec 3–6, 2026</span>
+        <span class="chip">Agassiz Theater</span>
+        <span class="chip">~50 Min • No Intermission</span>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Sections">
+      <button class="tab active" data-tab="show">The Show</button>
+      <button class="tab" data-tab="exhibit">The Exhibit</button>
+      <button class="tab" data-tab="credits">Cast &amp; Crew</button>
+    </nav>
+
+    <main id="tab-show" class="panel active">
+      <section class="card">
+        <div class="card-title-row">
+          <h2>About the Show</h2>
+          <span class="badge-suit">♠</span>
+        </div>
+        <p>
+          Contrasting the random with the choreographed, the spectacle with the expected, <strong>According to Chance</strong> challenges the audience to be part of the experiment. What can form when we allow happenstance to take over? When we are forced to break out of old habits? And what happens when we sink back into them?
+        </p>
+        <p>
+          This ensemble-based circus and dance show brings the methods of renowned choreographers Merce Cunningham, Trisha Brown, and others into the air through the use of random chance techniques in choreography, sound, lighting, and more. The show is accompanied by a museum-style exhibit exploring the history of circus arts in the United States and historical uses of random chance techniques in choreography.
+        </p>
+        <p>
+          <strong>Join us as we roll the dice, flip the coins, and leap into the unknown!</strong>
+        </p>
+
+        <div class="details-strip">
+          <p><strong>Dates:</strong> Dec 3–6, 2026</p>
+          <p><strong>Location:</strong> Agassiz Theater, 5 James St, Cambridge, MA 02138</p>
+          <p><strong>Runtime:</strong> ~50 minutes (no intermission)</p>
+        </div>
+
+        <div class="roller">
+          <div style="font-weight: 700; font-size: 0.9rem;">Lobby Chance Prompt</div>
+          <button class="roll-btn" id="rollBtn">Roll the Dice</button>
+          <div class="roll-out" id="rollOut"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-title-row">
+          <h2>Thank You To</h2>
+          <span class="badge-suit">♥</span>
+        </div>
+        <ul class="program-list">
+          <li>James Stanley</li>
+          <li>Laura Quinton</li>
+          <li>Dara Badon, Kate Brehm, Elizabeth Epsen, Noah Epstein, Amy Hailes, and Rachel Rodgers</li>
+          <li>Claire Morse, Jon King, Bekah Rudinec, Jeremie Lozier, and Dana Knox</li>
+          <li>Jon Strong</li>
+          <li>Tom Morgan</li>
+          <li>Henry Wheaton</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <div class="card-title-row">
+          <h2>Inspiration Drawn From</h2>
+          <span class="badge-suit">♦</span>
+        </div>
+        <div class="inspiration-grid">
+          <span class="inspiration-item">Merce Cunningham</span>
+          <span class="inspiration-item">Full Out Formula</span>
+          <span class="inspiration-item">Trisha Brown</span>
+          <span class="inspiration-item">Bill T. Jones</span>
+          <span class="inspiration-item">Mary Overlie</span>
+          <span class="inspiration-item">Anne Bogart</span>
+          <span class="inspiration-item">Tina Landau</span>
+          <span class="inspiration-item">Frantic Assembly</span>
+          <span class="inspiration-item">Lester Horton</span>
+          <span class="inspiration-item">Donald McKayle</span>
+        </div>
+      </section>
+    </main>
+
+    <section id="tab-exhibit" class="panel">
+      <div class="card">
+        <div class="card-title-row">
+          <h2>The Exhibit</h2>
+          <span class="badge-suit">♦</span>
+        </div>
+        <p>
+          Exploring the history of circus arts alongside historical uses of random chance techniques in choreography.
+        </p>
+      </div>
+
+      <article class="card">
+        <span class="tag accent">Circus History</span>
+        <h3>Circus Through the Ages</h3>
+        <p>
+          Tracing a lineage from ancient Roman arenas through British circus traditions of the 1700s, 1800s, and 1900s to contemporary circus today, this section looks at how circus as an art form took shape over time. Follow how shifting staging, physical disciplines, and performance traditions transformed circus into the expressive, ensemble-driven art you see on stage today.
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="tag">Chance in Choreography</span>
+        <h3>I-Merce-ive Exhibit - An Introduction to Merce Cunningham</h3>
+        <p>
+          Centered on four of Merce Cunningham's chance works—<em>16 Dances for Soloist and Company of Three</em>, <em>Suite by Chance</em>, <em>Story</em>, and <em>Canfield</em>—this interactive exhibit pairs each show with its own station and activity. Completing the four stations gives you one piece of info at each stop (<strong>heads/tails</strong>, a <strong>number</strong>, a <strong>letter</strong>, and a <strong>letter sequence</strong>); before you leave, scan the QR code to plug everything you collected into your own custom card.
+        </p>
+      </article>
+    </section>
+
+    <section id="tab-credits" class="panel">
+      <div class="card">
+        <div class="card-title-row">
+          <h2>Cast &amp; Crew</h2>
+          <span class="badge-suit">♣</span>
+        </div>
+        <div class="group-label">Cast</div>
+        <div id="cast"></div>
+        <div class="group-label">Production &amp; Stage Management</div>
+        <div id="prod"></div>
+        <div class="group-label">Design, Exhibit, Dramaturgy &amp; Media</div>
+        <div id="design"></div>
+
+        <hr class="governance-divider" />
+
+        <div class="group-label">HRDC Board</div>
+        <div id="hrdc-board"></div>
+
+        <div class="group-label">OFA Staff</div>
+        <div id="ofa-staff"></div>
+      </div>
+    </section>
+
+    <footer>
+      The OFA and HRDC present According to Chance • Agassiz Theater • Dec 3–6, 2026
+    </footer>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const panels = document.querySelectorAll('.panel');
+
+    tabs.forEach(t => {
+      t.addEventListener('click', () => {
+        tabs.forEach(x => x.classList.remove('active'));
+        panels.forEach(p => p.classList.remove('active'));
+        t.classList.add('active');
+        document.getElementById('tab-' + t.dataset.tab).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      });
+    });
+
+    const crew = {
+      cast: [
+        [
+          "Eleanor Davis",
+          "Cyr Wheel and Dancer",
+          "Eleanor is a Freshman in Wigglesworth from Nevada who loves to spin! She is thrilled to dance and spin Cyr Wheel in this show! She has been training in Cyr for about 6 years and won the Bronze Medal in Artistic Cyr Wheel at the Wheel Gymnastics World Championships in Germany last summer. Back home in Reno, she performed with a professional circus and was a nationally competitive dancer growing up."
+        ],
+        [
+          "Judith Epstein",
+          "Performer",
+          "Fun fact: seven is the optimal number of times to shuffle a traditional deck of cards to achieve the highest level of randomization."
+        ],
+        [
+          "Emiliano Gutierrez Berlanga",
+          "Cast/Performer/Dancer",
+          "Emiliano is a junior in Quincy House (best house), completing a joint concentration in Government + Romance Languages & Literature. As a dancer, he's helped choreograph partner dances like salsa for the Harvard Candela Latin Dance troupe. Although he typically dances with a partner, a (not-so) fun fact is that Emiliano went on his first date (in his life) this year. What are the chances?!?! ...about a coin toss, as 45% of Gen Z have reported never going out with someone before their 20s."
+        ],
+        [
+          "Tala Sanford",
+          "Cast",
+          "Tala is a sophomore in Quincy House! Her favorite game of chance is whether or not she’ll wake up for her morning classes (she should probably see a sleep specialist). Otherwise, King’s Corner is fun."
+        ],
+        [
+          "Audrey McGeachy",
+          "Cast Member",
+          "Audrey is one of A2C's fabulous first years and is the instigator for light cues 12 and 73."
+        ]
+      ],
+      prod: [
+        [
+          "Hannah Alexis",
+          "Director",
+          "Hannah Alexis (They/She) is a theater artist from New Orleans, who emphasizes movement in intersectional approaches to artmaking. She attended New Orleans Center for Creative Arts and Interlochen training in musical theatre. They are a senior studying Theater, Dance & Media and English at Harvard College. They have performed in & directed various productions: Late: A New Musical in Concert (Billie) at Berklee College of Music, Jesus Christ Superstar at Harvard (Director), and Love Letters of World War II (Stage Door Canteen Star), performed at the Library of Congress September of 2026. She is an artist who emphasizes art as a way to “reflect the times.” @hannahelenaalexis"
+        ],
+        [
+          "Judith Epstein",
+          "Executive Producer",
+          "Judith is a senior in Mather House studying a joint concentration of Human Biology, Behavior, and Evolution and Theater, Dance & Media...her bio lab might not view this show as a true experiment but 23/24 people working on the show think it is."
+        ],
+        [
+          "Natalie Mosakowski",
+          "Tech Producer",
+          "Natalie is so excited that she stumbled on this show by chance during venue apps last semester. She would like to thank Judy for supplying her with carbohydrates and the whole team for looking past her crippling caffeine addiction."
+        ],
+        [
+          "Arya Bosworth",
+          "Assistant Technical Producer",
+          "Hi! I'm a freshman hoping to double concentrate in Mechanical Engineering and Theater, Dance & Media, and I'm from San Diego, California! This is my second HRDC production, and I have been performing in musicals since I was 8 years old! Thank you to everyone working on According to Chance, and I can't wait to work with you all in the future!"
+        ],
+        [
+          "JaKayla Harris",
+          "Stage Manager",
+          "JaKayla is a senior in Kirkland studying physics and neuroscience. She dances and performs with groups such as the Harvard Contemporary Collective. She for some reason really likes scheduling, but not more than she for some reason really likes milk."
+        ],
+        [
+          "Willow Kwak",
+          "Technical Director",
+          "Willow is a sophomore in Adams House concentrating in Theater, Dance, and Media (like Hannah and Judy—maybe YOU should too…) and Philosophy. Earlier this semester she was co-technical director for Ride the Cyclone and learned she really likes pneumatic staple guns. She also acts, finance produces, and sings with Harvard College Opera and the Harvard University Choir."
+        ],
+        [
+          "Sarit Greenwood",
+          "Assistant Pub Prod / Emotional Support?",
+          "Sarit isn’t sure how she made it into the program because she actually did very little for the production. BUT she is so amazed by this team of fabulous people and all the amazing work they put in and can’t wait to see the show!"
+        ],
+        [
+          "Jolana Kampfova",
+          "Publicity Producer",
+          "Jolana is the scenic designer and pub prod behind the gorgeous onstage fabrics and instagram posts. She is glad the scenic design and publicity were not left up to chance."
+        ],
+        [
+          "Anwen Cao",
+          "Technical Advisor",
+          "lucky numbers 6 7"
+        ],
+        [
+          "Arianna Martinez Cavero",
+          "Finance Producer",
+          "According to Natalie, Arianna is the most diligent, responsible finance producer ever who (incredibly) created a show budget with lots of room for snacks."
+        ],
+        [
+          "Alex Nugent",
+          "Production Advisor",
+          "Alex is an HRDC god who has provided endless tech support and we are forever grateful. — Natalie"
+        ]
+      ],
+      design: [
+        [
+          "Elke Bentley",
+          "Exhibit Designer",
+          "Elke is a Junior in Quincy house who has been elated to have an excuse to lock in on 300-year-old clowns and is delighted that her descent into the depths of circus history can be considered a legitimate contribution to a circus and dance show."
+        ],
+        [
+          "Jolana Kampfova",
+          "Scenic Designer",
+          "Jolana is the scenic designer and pub prod behind the gorgeous onstage fabrics and instagram posts. She is glad the scenic design and publicity were not left up to chance."
+        ],
+        [
+          "Jacqueline Elna Metzger",
+          "Costume Designer",
+          "Jacqueline, a senior in Quincy House studying History and TDM, loves to be clothed, particularly when in public. She was thus thrilled to help some of her friends in being clothed as they dance and brilliantly perform. Her primary goal was to avoid impeding their movement or endangering their lives, and her secondary goal was to make them look good (an exceptionally easy task) while supporting the themes of the show. She hopes to have accomplished both and is delighted to have played a small part in bringing this wonderful show to life."
+        ],
+        [
+          "Hannah Alexis",
+          "Hair & Makeup Designer",
+          "None necessary"
+        ],
+        [
+          "Ricardo Fernandes Garcia",
+          "Graphic Designer",
+          "Ricardo makes all important life decisions by shaking a magic 8 ball"
+        ],
+        [
+          "Adnan Bin Alamgir",
+          "Lighting Design",
+          "Adnan is a sophomore in Lowell studying physics and math. He has tried his best not flashbang you with the lights but is quite skeptical of his success."
+        ],
+        [
+          "Arya Bosworth",
+          "Assistant Lighting Designer",
+          "Hi! I'm a freshman hoping to double concentrate in Mechanical Engineering and Theater, Dance & Media, and I'm from San Diego, California! This is my second HRDC production, and I have been performing in musicals since I was 8 years old! Thank you to everyone working on According to Chance, and I can't wait to work with you all in the future!"
+        ],
+        [
+          "Meir Ross",
+          "Sound Designer",
+          "I made the sound. Put way more work into it then you'd think. The sound gets procedurally generated new for each day of the show. I hope you enjoy."
+        ],
+        [
+          "Cooper Skenyon",
+          "Dramaturge",
+          "Cooper Skenyon was born looking and acting like a 45 year old man. He has continued to bring a certain middle aged je ne sais quoi to A2C through his dramaturgy."
+        ],
+        [
+          "Sam Dhungana",
+          "Photographer",
+          "I take photos"
+        ],
+        [
+          "Alexander Lee",
+          "Photographer",
+          "Alexander takes photos."
+        ],
+        [
+          "Ian Kim",
+          "Videographer",
+          "📸📹🎥📽️🎞️"
+        ]
+      ]
+    };
+
+    const hrdcBoard = [
+      ["[HRDC Board Members]", "Add HRDC Board names here"]
+    ];
+
+    const ofaStaff = [
+      ["Dana Knox", "Assoc. Director for College Theater"],
+      ["Jeremie Lozier", "Technical Director for College Theater"],
+      ["Jon King", "Interim Production Manager, Loeb"],
+      ["Claire Morse", "Production Technician, Agassiz"],
+      ["Bekah Rudinec", "Interim Production Technician"],
+      ["Arianna Paz", "OFA-FDO Arts Coordinator"]
+    ];
+
+    function fillList(items, elId) {
+      const target = document.getElementById(elId);
+      items.forEach(([name, role, bio]) => {
+        const row = document.createElement('div');
+        row.className = 'person';
+        row.innerHTML = `
+          <button class="person-btn">
+            <div>
+              <span class="person-name">${name}</span>
+              <span class="person-role">${role}</span>
+            </div>
+            <span class="plus">+</span>
+          </button>
+          <div class="bio">${bio}</div>
+        `;
+        row.querySelector('.person-btn').addEventListener('click', () => {
+          row.classList.toggle('open');
+        });
+        target.appendChild(row);
+      });
+    }
+
+    function fillStaffList(items, elId) {
+      const target = document.getElementById(elId);
+      items.forEach(([name, title]) => {
+        const card = document.createElement('div');
+        card.className = 'staff-card';
+        card.innerHTML = `
+          <span class="staff-name">${name}</span>
+          <span class="staff-title">${title}</span>
+        `;
+        target.appendChild(card);
+      });
+    }
+
+    fillList(crew.cast, 'cast');
+    fillList(crew.prod, 'prod');
+    fillList(crew.design, 'design');
+    fillStaffList(hrdcBoard, 'hrdc-board');
+    fillStaffList(ofaStaff, 'ofa-staff');
+
+    const prompts = [
+      "1 — Track a single hand or foot through the next sequence.",
+      "2 — Notice when sound and movement lock in vs. drift apart.",
+      "3 — Watch the space between performers as much as the performers themselves.",
+      "4 — Spot a moment where habit gives way to chance.",
+      "5 — Look at how lighting carves the air.",
+      "6 — Check out the exhibit on chance operations before or after the set."
+    ];
+
+    document.getElementById('rollBtn').addEventListener('click', () => {
+      const choice = prompts[Math.floor(Math.random() * prompts.length)];
+      document.getElementById('rollOut').textContent = choice;
+    });
+  </script>
+</body>
+</html>
